@@ -68,7 +68,12 @@ pub(crate) fn mutate_state_letter(state: &mut AppState, keypress: &str) {
             let uppercase_keypress = keypress.to_uppercase();
 
             if let Some(idx) = index {
-                if is_valid_key(&uppercase_keypress) {
+                if keypress == "delete" {
+                    // Delete last entered letter
+                    if idx > 0 {
+                        line_in_play[idx - 1] = ' ';
+                    }
+                } else if is_valid_key(&uppercase_keypress) {
                     // Insert letter
                     line_in_play[idx] = uppercase_keypress.chars().next().unwrap();
                 }
@@ -80,14 +85,9 @@ pub(crate) fn mutate_state_letter(state: &mut AppState, keypress: &str) {
                 } else {
                     state.word_status = WordStatus::Valid;
                 }
-            } else if keypress == "delete" && line_in_play[0] != ' ' {
-                // Delete last letter
-                let idx = index.unwrap_or(5);
-                if idx > 0 {
-                    line_in_play[idx - 1] = ' ';
-                } else {
-                    line_in_play[0] = ' ';
-                }
+            } else if keypress == "delete" && index.is_none() {
+                // Delete last letter (line is full)
+                line_in_play[4] = ' ';
             }
             // Any other key is ignored
         }
