@@ -17,6 +17,16 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# The Incredible framework is a private repo fetched as a git dependency.
+# Configure git to authenticate with the PAT (passed via INCREDIBLE_ALPHA env
+# var) so cargo/wasm-pack can fetch it, mirroring the CI "Configure Git for
+# Private Dependency" step. Without this, `cargo metadata` fails with an
+# interactive password prompt in headless environments.
+if [ -n "${INCREDIBLE_ALPHA:-}" ]; then
+  git config --global url."https://${INCREDIBLE_ALPHA}@github.com/".insteadOf "https://github.com/"
+fi
+export CARGO_NET_GIT_FETCH_WITH_CLI="${CARGO_NET_GIT_FETCH_WITH_CLI:-true}"
+
 DEV=false
 SERVE=false
 for arg in "$@"; do
