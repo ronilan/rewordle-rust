@@ -21,6 +21,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a"
 
 [[package]]
+name = "block-buffer"
+version = "0.10.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+dependencies = [
+ "generic-array",
+]
+
+[[package]]
 name = "block2"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -31,9 +40,9 @@ dependencies = [
 
 [[package]]
 name = "bumpalo"
-version = "3.20.3"
+version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "cfg-if"
@@ -104,6 +113,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "cpufeatures"
+version = "0.2.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "crypto-common"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+dependencies = [
+ "generic-array",
+ "typenum",
+]
+
+[[package]]
+name = "digest"
+version = "0.10.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+dependencies = [
+ "block-buffer",
+ "crypto-common",
+]
+
+[[package]]
 name = "dirs"
 version = "6.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -121,7 +159,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -250,9 +288,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "generic-array"
+version = "0.14.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+dependencies = [
+ "typenum",
+ "version_check",
+]
+
+[[package]]
 name = "incredible"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "unicode-segmentation",
@@ -262,7 +310,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "wasm-bindgen",
@@ -273,7 +321,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "incredible_window_macos",
@@ -282,7 +330,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "libc",
@@ -291,7 +339,7 @@ dependencies = [
 [[package]]
 name = "incredible_clipboard_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "incredible_window_windows",
@@ -300,7 +348,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "js-sys",
@@ -311,7 +359,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "futures-core",
@@ -324,7 +372,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "incredible",
@@ -333,7 +381,7 @@ dependencies = [
 [[package]]
 name = "incredible_event_loop_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "futures-core",
@@ -344,7 +392,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_browser"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "wasm-bindgen",
@@ -354,7 +402,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "incredible",
@@ -367,7 +415,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_terminal_nix"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "incredible",
@@ -377,7 +425,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_terminal_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "incredible",
@@ -387,7 +435,7 @@ dependencies = [
 [[package]]
 name = "incredible_input_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "futures",
  "incredible",
@@ -398,7 +446,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_html"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "console_error_panic_hook",
  "incredible",
@@ -411,7 +459,7 @@ dependencies = [
 [[package]]
 name = "incredible_output_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "incredible_window_macos",
@@ -423,20 +471,21 @@ dependencies = [
 [[package]]
 name = "incredible_output_terminal"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "libc",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
+ "sha2",
  "windows-sys 0.52.0",
 ]
 
 [[package]]
 name = "incredible_output_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "incredible_window_windows",
@@ -446,7 +495,7 @@ dependencies = [
 [[package]]
 name = "incredible_window_macos"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "core-foundation",
  "core-graphics",
@@ -464,7 +513,7 @@ dependencies = [
 [[package]]
 name = "incredible_window_windows"
 version = "0.1.0"
-source = "git+https://github.com/ronilan/incredible-alpha#f922ab42c94506729df9e3fb3c97c1aae956ef74"
+source = "git+https://github.com/ronilan/incredible-alpha#3b2031eed16291f4f0837e91094beee34fe6cf2a"
 dependencies = [
  "incredible",
  "windows",
@@ -725,9 +774,9 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "proc-macro2"
@@ -795,6 +844,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "sha2"
+version = "0.10.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
+]
+
+[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -852,6 +912,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "typenum"
+version = "1.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -868,6 +934,12 @@ name = "unicode-width"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
+
+[[package]]
+name = "version_check"
+version = "0.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "wasm-bindgen"
@@ -963,7 +1035,7 @@ checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
 dependencies = [
  "windows-implement",
  "windows-interface",
- "windows-link",
+ "windows-link 0.2.1",
  "windows-result",
  "windows-strings",
 ]
@@ -975,7 +1047,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb"
 dependencies = [
  "windows-core",
- "windows-link",
+ "windows-link 0.2.1",
  "windows-threading",
 ]
 
@@ -1008,13 +1080,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
+name = "windows-link"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+
+[[package]]
 name = "windows-numerics"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26"
 dependencies = [
  "windows-core",
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -1023,7 +1101,7 @@ version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -1032,7 +1110,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -1055,11 +1133,11 @@ dependencies = [
 
 [[package]]
 name = "windows-sys"
-version = "0.61.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+checksum = "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
 dependencies = [
- "windows-link",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -1084,7 +1162,7 @@ version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
